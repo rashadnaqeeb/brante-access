@@ -99,3 +99,5 @@ mainmenu.quit = Salir
 
 verbosity.verbose = detallado
 verbosity.concise = conciso
+
+update.available = Tu mod está desactualizado. Ejecuta el instalador.

@@ -99,3 +99,5 @@ mainmenu.quit = Wyjście
 
 verbosity.verbose = szczegółowo
 verbosity.concise = zwięźle
+
+update.available = Twój mod jest nieaktualny. Uruchom instalator.

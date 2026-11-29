@@ -1,6 +1,7 @@
 using System.IO;
 using BepInEx;
 using BepInEx.Configuration;
+using BranteAccess.Core.Updates;
 using BranteAccess.Host;
 using BranteAccess.Speech;
 using UnityEngine;
@@ -36,6 +37,8 @@ namespace BranteAccess
             HostLog.Source = Logger;
             _enabled = Config.Bind("General", "Enabled", true,
                 "Master enable. Off = the mod loads but does nothing (no input, no speech).");
+            var checkForUpdates = Config.Bind("General", "CheckForUpdates", true,
+                "Once per game launch, ask GitHub in the background whether a newer Brante Access release exists, and say so at the main menu. Off = no network request.");
 
             Speech = new SpeechPipeline(Config);
 
@@ -47,6 +50,13 @@ namespace BranteAccess
             go.hideFlags = HideFlags.HideAndDontSave;
             DontDestroyOnLoad(go);
             go.AddComponent<HostPump>();
+
+            // Started before the module loads so the request overlaps the boot; the module speaks
+            // the result at the main menu. Off with the master switch too: nothing would speak it.
+            if (_enabled.Value && checkForUpdates.Value)
+                UpdateCheck.Start(Version, HostLog.Info, HostLog.Warning);
+            else
+                HostLog.Info("Update check: off");
 
             bool loaded = Loader.Load();
             HostLog.Info(Name + " " + Version + " host up; module " + (loaded ? "generation " + Loader.Generation : "FAILED TO LOAD"));

@@ -99,3 +99,5 @@ mainmenu.quit = Beenden
 
 verbosity.verbose = ausführlich
 verbosity.concise = knapp
+
+update.available = Ihre Mod ist veraltet. Bitte führen Sie den Installer aus.

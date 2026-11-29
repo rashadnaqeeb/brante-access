@@ -102,3 +102,5 @@ mainmenu.quit = Çıkış
 
 verbosity.verbose = ayrıntılı
 verbosity.concise = kısa
+
+update.available = Modunuz güncel değil. Lütfen kurulum programını çalıştırın.

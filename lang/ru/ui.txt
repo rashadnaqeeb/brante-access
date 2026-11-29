@@ -99,3 +99,5 @@ mainmenu.quit = Выйти
 
 verbosity.verbose = подробно
 verbosity.concise = кратко
+
+update.available = Ваш мод устарел. Запустите установщик.

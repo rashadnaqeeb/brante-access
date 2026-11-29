@@ -100,3 +100,5 @@ mainmenu.quit = 退出
 
 verbosity.verbose = 详细
 verbosity.concise = 简洁
+
+update.available = 此模组已过时。请运行安装程序。

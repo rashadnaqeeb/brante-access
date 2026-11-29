@@ -135,3 +135,7 @@ mainmenu.quit = Quit
 # position from navigator announcements; the new mode word is the whole announcement
 verbosity.verbose = verbose
 verbosity.concise = concise
+
+# Launch update check (said once at the main menu when a newer release exists; "the
+# installer" is the mod manager the player installs through, under whatever brand)
+update.available = Your mod is out of date. Please run the installer.

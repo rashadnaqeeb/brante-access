@@ -32,6 +32,14 @@ Install
 
 The keyboard reference is in BranteAccess-KEYS.txt next to this file.
 
+Update check
+------------
+
+Once per game launch the mod asks GitHub, in the background, whether a newer
+release exists. If one does, it says "Your mod is out of date. Please run the
+installer." at the main menu. Nothing about you is sent. To turn it off, set
+CheckForUpdates = false in BepInEx\config\com.rashadnaqeeb.branteaccess.cfg.
+
 Uninstall
 ---------
 

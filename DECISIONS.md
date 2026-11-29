@@ -5,6 +5,31 @@ reference mods (wotr-access, Non-Visual Calculus) unless Brante gives a reason n
 every deviation gets an entry here with the reason. The user reviews this file, not a
 stream of questions.
 
+## Launch update check (2026-11-29, user-directed)
+
+- Players install and update through the installer (Loadstone, possibly rebranded), so the mod
+  says only "Your mod is out of date. Please run the installer." - the same line as Civ V
+  Access. Shape ported from Non-Visual Calculus: `Core/Updates/UpdateCheck` is static in Core
+  so the once-per-process latch and the pending result survive module hot reloads.
+- The HOST starts it in Plugin.Awake (it owns the config and the version); a background thread
+  reads `tag_name` from GitHub's releases/latest. Only a strictly newer release by semver
+  precedence counts; equal, older (a dev build ahead of the release, e.g. 1.2.1 against
+  v1.2.0), unparsable, offline, 403 rate limit and 404 no-release are all silent apart from a
+  log line.
+- Transport is Windows' curl.exe (System32, hidden, 5 s connect / 10 s total), not
+  HttpWebRequest: Unity 2018.3's Mono does TLS through UnityTLS, whose TLS 1.2 and Windows
+  root-store verification were still being fixed across 2018.x, and GitHub requires TLS 1.2.
+  curl.exe uses Schannel and the system store. HttpWebRequest with Tls12 switched on remains
+  the fallback for a Windows 10 older than 1803 (no curl.exe). Not yet observed live against
+  this game's runtime when written.
+- The MODULE speaks it (UpdateNotice): through Output so braille gets it, queued, once the
+  main menu has been the focused screen for 1.5 s, so the menu's arrival lines go first and the
+  startup flow (disclaimer, cutscene, name entry) is never talked over. A result arriving after
+  the player left the menu waits for the next menu visit.
+- Toggle: BepInEx config `[General] CheckForUpdates`, on by default (the mod's only settings
+  surface besides the verbosity hotkey; an in-game mod settings screen would be
+  disproportionate). Off, or the master `Enabled` off, means no network request at all.
+
 ## Cutscene subtitle speech respects the subtitles setting (2026-07-21, user-directed)
 
 - Cutscene subtitles are I2 terms on SubtitlesTextChanger (verified live: all 37 terms

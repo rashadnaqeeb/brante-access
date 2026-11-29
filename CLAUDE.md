@@ -115,7 +115,10 @@ release carries `BranteAccess-<version>.zip` (built by `package.ps1` on Windows)
 `loadstone-release.json` (built and validated by `package-loadstone.sh` on the Mac, against the
 Loadstone checkout beside this repo or `LOADSTONE_DIR`); without the second file Loadstone cannot
 install the release. The version lives only in `Plugin.cs`; release notes live in
-`release-notes/<version>/`, one file per language of the Loadstone manifest.
+`release-notes/<version>/`, one file per language of the Loadstone manifest. The mod's launch
+update check (`Core/Updates/UpdateCheck`) compares `Plugin.Version` with the latest release's
+`tag_name`, so tags stay `v<version>` and a release must not be marked pre-release (the
+releases/latest feed skips those).
 
 ## Dev driver (build FIRST, before any features)
 

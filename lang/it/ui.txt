@@ -99,3 +99,5 @@ mainmenu.quit = Esci
 
 verbosity.verbose = dettagliato
 verbosity.concise = conciso
+
+update.available = La tua mod è obsoleta. Avvia il programma di installazione.

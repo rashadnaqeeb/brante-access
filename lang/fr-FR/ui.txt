@@ -98,3 +98,5 @@ mainmenu.quit = Quitter
 
 verbosity.verbose = détaillé
 verbosity.concise = concis
+
+update.available = Votre mod est obsolète. Veuillez lancer le programme d'installation.

@@ -56,6 +56,7 @@ namespace BranteAccess.Module
             ScreenManager.Tick();
             InputManager.Tick();
             Navigation.TickTypeahead();
+            UpdateNotice.Tick();
         }
 
         public void Dispose()

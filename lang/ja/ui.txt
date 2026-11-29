@@ -101,3 +101,5 @@ mainmenu.quit = 終了
 
 verbosity.verbose = 詳細
 verbosity.concise = 簡潔
+
+update.available = この MOD は最新ではありません。インストーラーを実行してください。

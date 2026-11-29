@@ -100,3 +100,5 @@ mainmenu.quit = Sair
 
 verbosity.verbose = detalhado
 verbosity.concise = conciso
+
+update.available = Seu mod está desatualizado. Execute o instalador.
