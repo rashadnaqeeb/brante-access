@@ -39,14 +39,13 @@ If Windows blocks the scripts, run them as `powershell -ExecutionPolicy Bypass -
 
 To build the distributable zip instead, run `package.ps1`: it makes a Release build (dev server compiled out) and writes `artifacts\BranteAccess-<version>.zip`, laid out to extract straight into the game folder. It only reads the game install for reference assemblies and does not need BepInEx installed there.
 
-Releases are installable through the Loadstone mod manager: `loadstone-packages/` describes the game and the install, and each GitHub release carries a `loadstone-release.json` next to the zip. Make it with the Loadstone CLI from a checkout beside this repo (`../loadstone`, from github.com/rashadnaqeeb/loadstone), then attach both files to the release:
+Releases are installable through the Loadstone mod manager: `loadstone-packages/` describes the game and the install, and each GitHub release carries a `loadstone-release.json` next to the zip. Make it with `./package-loadstone.sh` (needs a Loadstone checkout beside this repo at `../loadstone`, from github.com/rashadnaqeeb/loadstone, or `LOADSTONE_DIR` pointing at one, plus `cargo` and `python3`). It hashes `artifacts/BranteAccess-<version>.zip`, embeds the release notes from `release-notes/<version>/` in every language the manifest is translated into, writes `artifacts/loadstone-release.json`, and validates it. Then attach both files to the release:
 
 ```
-../loadstone/target/release/loadstone package --manifest loadstone-packages/brante-access.json --version v<version> --artifact artifacts/BranteAccess-<version>.zip --notes-file <notes.md> --out artifacts/loadstone-release.json
-gh release create v<version> artifacts/BranteAccess-<version>.zip artifacts/loadstone-release.json --notes-file <notes.md>
+gh release create v<version> artifacts/BranteAccess-<version>.zip artifacts/loadstone-release.json --title "Brante Access <version>" --notes-file <notes.md>
 ```
 
-Build the CLI once with `cargo build --release -p loadstone-cli` in that checkout. After editing the package files, check them with `../loadstone/target/release/loadstone validate loadstone-packages`.
+After editing the package files, check them with `../loadstone/target/release/loadstone validate loadstone-packages`. The full release procedure is in `.claude/skills/release/SKILL.md`.
 
 `ROADMAP.md` tracks feature status and `DECISIONS.md` records the judgment calls made during development.
 

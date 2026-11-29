@@ -108,6 +108,15 @@ NOT invoke `powershell.exe` from the Bash tool (the auto-mode classifier blocks 
 - Steam `-applaunch` against an ALREADY RUNNING game is a silent no-op - you keep testing the
   old process with stale plugins. Kill first, check LogOutput.log's mtime is fresh if in doubt.
 
+## Releases
+
+Cut releases with the `release` skill (`.claude/skills/release/SKILL.md`). Every GitHub
+release carries `BranteAccess-<version>.zip` (built by `package.ps1` on Windows) and
+`loadstone-release.json` (built and validated by `package-loadstone.sh` on the Mac, against the
+Loadstone checkout beside this repo or `LOADSTONE_DIR`); without the second file Loadstone cannot
+install the release. The version lives only in `Plugin.cs`; release notes live in
+`release-notes/<version>/`, one file per language of the Loadstone manifest.
+
 ## Dev driver (build FIRST, before any features)
 
 In-process loopback HTTP server, Debug builds only, default port **8772** (`BRANTE_DEV_PORT`
