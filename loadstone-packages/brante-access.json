@@ -164,12 +164,21 @@
         "${gameDir}/BepInEx/cache",
         "${gameDir}/BepInEx/patchers",
         "${gameDir}/BepInEx/LogOutput.log",
+        "${gameDir}/BepInEx/LogOutput.log.*",
+        "${gameDir}/preloader_*.log",
         "${gameDir}/BepInEx/config/BepInEx.cfg",
         "${gameDir}/BepInEx/config",
         "${gameDir}/BepInEx/plugins",
         "${gameDir}/BepInEx"
       ]
     }
+  ],
+  "cleanupLegacy": [
+    "${gameDir}/BepInEx/plugins/BranteAccess/BranteAccess.pdb",
+    "${gameDir}/BepInEx/plugins/BranteAccess/BranteAccess.Core.pdb",
+    "${gameDir}/BepInEx/plugins/BranteAccess/module/BranteAccess.Module.pdb",
+    "${gameDir}/BepInEx/plugins/BranteAccess/Mono.CSharp.dll",
+    "${gameDir}/BepInEx/plugins/BranteAccess/screenshot.png"
   ],
   "userData": [
     "${gameDir}/BepInEx/plugins/BranteAccess/prefs.txt",
